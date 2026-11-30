@@ -22,3 +22,7 @@ The local suite uses synthetic UTF-8 Stop payloads. It treats direct and paired 
 - Verify paired phone-to-watch delivery on the intended devices and evaluate standalone background push.
 - Add Cursor and other adapters against real versioned Hook captures. Add a separate event for finished background jobs.
 - Package steady-state installers, launch-on-login and revocation.
+
+## Future proposals (not admitted for implementation)
+
+- [Activity, Goal and Workflow Observability](proposals/activity-goal-workflow-observability.md) — candidate Relay APIs, external dashboard consumers, native Goal and generic workflow tracking; implementation and release require separate approval.
