@@ -16,7 +16,7 @@ Caddy automatically provisions and renews Let's Encrypt / ZeroSSL TLS certificat
 # /etc/caddy/Caddyfile
 relay.example.com {
     # Automatic TLS with Let's Encrypt / ZeroSSL
-    tls admin@example.com
+    tls notifications@example.org
 
     # Security Headers
     header {

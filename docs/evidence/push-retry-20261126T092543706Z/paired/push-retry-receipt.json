@@ -1,5 +1,0 @@
-{
-  "mode": "paired",
-  "passed": true,
-  "check": "push-worker-retry-after-relay-outage"
-}

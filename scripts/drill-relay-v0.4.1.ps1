@@ -1,6 +1,6 @@
 #requires -Version 7.4
 param(
-    [string]$RelayExe = "C:\Users\jerry\Documents\ChatGPT\AI-Notify\ai-notify-relay\target-ci\release\ai-notify-relay.exe"
+    [Parameter(Mandatory)][string]$RelayExe
 )
 
 $ErrorActionPreference = 'Stop'

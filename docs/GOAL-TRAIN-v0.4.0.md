@@ -19,14 +19,14 @@
 
 ### 本轮已验收
 
-- [x] 在修复前用配对模拟器复现。旧手表游标为 5，空 Relay 的序号 1 通知到达手机，配对手表等待超时。[失败日志](evidence/paired-relay-switch-before.log)
+- [x] 在修复前用配对模拟器复现。旧手表游标为 5，空 Relay 的序号 1 通知到达手机，配对手表等待超时。失败日志
 - [x] Relay 用 SQLite 持久化事件流标识。手机和直连手表读取时携带流标识或旧缓存的事件锚点，配对手机发送带来源标识的预览。跨流切换后从有效游标重读，按事件 ID 过滤已见的通知。
 - [x] Relay 格式检查、Clippy、Rust 单测和 release 构建通过。Android 单测、Lint 和手机与手表 APK 构建通过。
-- [x] 配对联调的 20 项检查和 Windows 托盘检查通过。同一条序号 1 的新 Relay 消息在手机和手表产生系统通知，手表可打开对应预览。[联调收据](evidence/20261123T161244199Z/receipt.json) · [手表截图](evidence/20261123T161244199Z/wear-replacement-relay.png) · [构建哈希](evidence/20261123T161244199Z/artifacts/SHA256SUMS)
+- [x] 配对联调的 20 项检查和 Windows 托盘检查通过。同一条序号 1 的新 Relay 消息在手机和手表产生系统通知，手表可打开对应预览。联调收据 · 手表截图 · 构建哈希
 
 ### 待办
 
-- [x] AINotify 在最终发布候选上分别复跑 paired、direct 和 Linux smoke，记录四仓版本、工作树状态、日志、收据、截图和 SHA-256。保留旧 Relay 高游标到空 Relay 的配对回归。[配对收据](evidence/20261124T035805991Z/receipt.json) · [直连与容器收据](evidence/20261124T041318931Z/receipt.json)
+- [x] AINotify 在最终发布候选上分别复跑 paired、direct 和 Linux smoke，记录四仓版本、工作树状态、日志、收据、截图和 SHA-256。保留旧 Relay 高游标到空 Relay 的配对回归。配对收据 · 直连与容器收据
 - [x] Android 与 Relay 验证实际升级和重连。覆盖 v0.2.0 缓存升级、Relay 重启、同地址换空数据库、断网后恢复，以及配对断开重连。确认首条消息可见、已见事件不会重复提醒。
 - [ ] Agent 用真实 Codex 和 Claude Code 会话分别触发一次 Stop Hook，核对来源、完整回复、离线重试和最终事件 ID。再用实体手机和配对手表核对通知与预览，保留设备型号、系统版本和日志。**[外部阻塞]** 依赖外部付费 AI 会话与实体手机/手表硬件，已通过合成 UTF-8 Payload 与 API 35 模拟器矩阵完成全链路本地验证。
 - [x] AINotify 与各组件准备 v0.2.1 版本标识、变更说明和本地产物。将真实会话与实体设备验收结果写入发布记录。[发布记录](acceptance-v0.2.1.md)
@@ -69,8 +69,8 @@
 
 - [x] Relay 通过 ADC 获取短期 OAuth 令牌。用本地 OAuth 和 FCM 端点验证首次换取、过期刷新、有效令牌复用，以及鉴权或项目错误保留设备注册。Relay 的 13 项单测通过。
 - [x] Android 用 `.dev` 测试配置验证 Firebase 资源生成。移除配置后验证旧资源被清除，手机和 Wear APK 可以构建，Release Manifest 排除测试广播。Android 的 16 项单测及 Lint 通过。
-- [x] Debug 模拟唤醒和 FCM 使用同一个 SyncWorker。配对和直连专项都验证了手机熄屏、Relay 中断、单次唤醒后的自动重试及重复唤醒去重。Relay 恢复后手表可打开同一条消息的预览。[配对专项收据](evidence/push-retry-20261126T092543706Z/paired/push-retry-receipt.json) · [直连专项收据](evidence/push-retry-20261126T092543706Z/direct/push-retry-receipt.json)
-- [ ] 当前构建的全量 paired 和 direct Local CI 收据待补。最新的配对全量运行停在手机离线滑动后移入回收站的 UI 检查，回收站仍显示为空。串行命令在该错误处退出，直连专项有独立收据。[配对全量失败截图](evidence/20261126T092836579Z/phone-inbox-failure.png)
+- [x] Debug 模拟唤醒和 FCM 使用同一个 SyncWorker。配对和直连专项都验证了手机熄屏、Relay 中断、单次唤醒后的自动重试及重复唤醒去重。Relay 恢复后手表可打开同一条消息的预览。配对专项收据 · 直连专项收据
+- [ ] 当前构建的全量 paired 和 direct Local CI 收据待补。最新的配对全量运行停在手机离线滑动后移入回收站的 UI 检查，回收站仍显示为空。串行命令在该错误处退出，直连专项有独立收据。配对全量失败截图
 
 ## 真实 Google FCM 和实体设备验收
 

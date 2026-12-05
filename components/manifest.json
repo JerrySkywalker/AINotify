@@ -6,19 +6,26 @@
       "repository": "ai-notify-agent",
       "url": "https://github.com/JerrySkywalker/ai-notify-agent",
       "checkout": "../ai-notify-agent",
-      "role": "collector and Windows desktop"
+      "role": "collector and Windows desktop",
+      "expected_tag": "v0.4.1",
+      "commit": "a37c7a896b292d75cb0c059eecf6d6a7ec49d91f"
     },
     {
       "repository": "ai-notify-relay",
       "url": "https://github.com/JerrySkywalker/ai-notify-relay",
       "checkout": "../ai-notify-relay",
-      "role": "relay and API contract"
+      "role": "relay and API contract",
+      "expected_tag": "v0.4.1",
+      "commit": "231cfabc8b8deda9ed0284c78f011e21ea2efd7d"
     },
     {
       "repository": "ai-notify-android",
       "url": "https://github.com/JerrySkywalker/ai-notify-android",
       "checkout": "../ai-notify-android",
-      "role": "Android and Wear OS apps"
+      "role": "Android and Wear OS apps",
+      "expected_tag": "v0.4.1",
+      "commit": "dc79b14913f80da1a4d46a692783883f945ab32b"
     }
-  ]
+  ],
+  "release_version": "0.4.1"
 }

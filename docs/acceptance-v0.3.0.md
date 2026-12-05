@@ -22,7 +22,7 @@ The v0.3.0 milestone implements and validates phone background push wakeup, devi
 
 - **Direct suite receipt**: `AINotify/docs/evidence/20261123T192737597Z/receipt.json`
 - **Direct suite artifacts**: `AINotify/docs/evidence/20261123T192737597Z/artifacts/SHA256SUMS`
-- **Paired attempt screenshot**: [phone inbox at failure](evidence/20261123T194140207Z/phone-inbox-failure.png)
+- **Paired attempt screenshot**: phone inbox at failure
 - **Verified check items**:
   - `relay-device-register`: Device push token registration and validation
   - `push-wakeup-screen-off`: Wakeup from screen-off sleep without foreground service
