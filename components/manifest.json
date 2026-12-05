@@ -24,7 +24,7 @@
       "checkout": "../ai-notify-android",
       "role": "Android and Wear OS apps",
       "expected_tag": "v0.4.1",
-      "commit": "dc79b14913f80da1a4d46a692783883f945ab32b"
+      "commit": "2e3835223d5a04db9f20ecc8c5b2e1efed08d849"
     }
   ],
   "release_version": "0.4.1"
