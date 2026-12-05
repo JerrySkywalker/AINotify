@@ -13,6 +13,8 @@ Send the final reply from coding agents on your computers and servers to one And
 
 Clone the four repositories as siblings. See the [component manifest](components/manifest.json) and the [development handoff and acceptance checklist](docs/GOAL-TRAIN-v0.4.0.md).
 
+[Desktop UI reference for v0.4.1-dev.20](docs/ui-reference/v0.4.1-dev.20/README.md)
+
 ## v0.2.0 preview
 
 [GitHub prerelease](https://github.com/JerrySkywalker/AINotify/releases/tag/v0.2.0) · [Android APK](https://github.com/JerrySkywalker/AINotify/releases/download/v0.2.0/mobile-debug.apk) · [Wear OS APK](https://github.com/JerrySkywalker/AINotify/releases/download/v0.2.0/wear-debug.apk) · [Local acceptance](docs/acceptance-v0.2.0.md)

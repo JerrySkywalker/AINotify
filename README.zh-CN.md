@@ -11,6 +11,8 @@
 | [ai-notify-relay](https://github.com/JerrySkywalker/ai-notify-relay) | Rust HTTP 服务、设备鉴权、SQLite、去重和全文查询 |
 | [ai-notify-android](https://github.com/JerrySkywalker/ai-notify-android) | 在一个 Gradle 工程里构建 Android App 和 Wear OS App |
 
+[桌面工作台 dev.20 设计、源码与截图](docs/ui-reference/v0.4.1-dev.20/README.md)
+
 ## v0.2.0 预发布
 
 [GitHub 预发布](https://github.com/JerrySkywalker/AINotify/releases/tag/v0.2.0) · [手机 APK](https://github.com/JerrySkywalker/AINotify/releases/download/v0.2.0/mobile-debug.apk) · [手表 APK](https://github.com/JerrySkywalker/AINotify/releases/download/v0.2.0/wear-debug.apk) · [本地验收结果](docs/acceptance-v0.2.0.md)
