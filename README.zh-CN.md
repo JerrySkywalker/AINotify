@@ -1,30 +1,86 @@
-# AINotify
+<p align="center">
+  <img src="docs/assets/brand/ai-notify-wordmark.svg" width="460" alt="AI Notify" />
+</p>
 
-[English](README.md)
+<p align="center"><strong>Windows、Android 与 Wear OS 共用的 AI 编程活动收件箱。</strong></p>
 
-把多台电脑和服务器上的 AI 工具完成事件和最后一条回复发到同一个 Android 和 Wear OS 收件箱。消息保存在你自己的 relay。
+<p align="center"><a href="README.md">English</a> | 简体中文</p>
+<p align="center">
+  <a href="https://github.com/JerrySkywalker/AINotify/releases"><img src="https://img.shields.io/github/v/release/JerrySkywalker/AINotify" alt="Release" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-4b5f86.svg" alt="MIT" /></a>
+  <a href="https://github.com/JerrySkywalker/AINotify/blob/main/components/manifest.json"><img src="https://img.shields.io/badge/components-4-2f8f83.svg" alt="四个仓库" /></a>
+</p>
+<p align="center"><a href="#安装与下载">安装</a> · <a href="#从采集到投递">架构</a> · <a href="#产品家族">组件</a> · <a href="#文档">文档</a> · <a href="#参与贡献">参与贡献</a> · <a href="#隐私与权限">安全</a></p>
 
-| 仓库 | 功能 |
+![采集器与 Windows 工作台 · HTTPS Relay · Android 收件箱 · Wear OS 客户端](docs/assets/brand/ai-notify-banner.zh-CN.svg)
+
+> 会话轨迹留在工作站，手机和手表可以接收通知。
+
+## 为什么需要 AI Notify？
+
+继续手上的工作。AI Notify 记录受支持的 Agent 事件，并把已确认的通知送到你选择的设备。
+
+## 从采集到投递
+
+```mermaid
+flowchart LR
+  A["Agent 运行时"] --> B["采集器与 Windows 工作台"]
+  B --> C["HTTPS Relay"]
+  C --> D["Android 收件箱"]
+  C -.-> E["Wear OS 客户端"]
+  D --> E
+```
+
+## 产品家族
+
+| 仓库 | 职责 |
 | --- | --- |
-| **AINotify** | 系列入口、路线图和全本地验收 |
-| [ai-notify-agent](https://github.com/JerrySkywalker/ai-notify-agent) | Windows 和 Linux 的 Rust 采集端。Windows 提供托盘与原生设置窗口 |
-| [ai-notify-relay](https://github.com/JerrySkywalker/ai-notify-relay) | Rust HTTP 服务、设备鉴权、SQLite、去重和全文查询 |
-| [ai-notify-android](https://github.com/JerrySkywalker/ai-notify-android) | 在一个 Gradle 工程里构建 Android App 和 Wear OS App |
+| [AINotify](https://github.com/JerrySkywalker/AINotify) | 集成文档与发行入口 |
+| [ai-notify-agent](https://github.com/JerrySkywalker/ai-notify-agent) | 采集器与 Windows 工作台 |
+| [ai-notify-android](https://github.com/JerrySkywalker/ai-notify-android) | Android 收件箱与 Wear OS 客户端 |
+| [ai-notify-relay](https://github.com/JerrySkywalker/ai-notify-relay) | 自托管 Relay 与事件协议 |
 
-## v0.2.0 预发布
+## 各层如何协作
 
-[GitHub 预发布](https://github.com/JerrySkywalker/AINotify/releases/tag/v0.2.0) · [手机 APK](https://github.com/JerrySkywalker/AINotify/releases/download/v0.2.0/mobile-debug.apk) · [手表 APK](https://github.com/JerrySkywalker/AINotify/releases/download/v0.2.0/wear-debug.apk) · [本地验收结果](docs/acceptance-v0.2.0.md)
+Collector 将生命周期事件归一化并写入本机轨迹。Relay 投递已确认的事件。Android 可以将事件转发给配对的 Wear OS 客户端。
 
-Material 3 手机收件箱支持设备、设备组和 AI 前端组合筛选。左滑和右滑可以分别配置置顶、存档或移到回收站，支持撤销与恢复。语言可选简体中文、English 或跟随系统，主题可选浅色、深石墨、AMOLED 纯黑或跟随系统。配置收件箱令牌后，消息操作经 Relay 同步，断网操作在重连后补传。
+## 隐私与权限
 
-[手机收件箱与配置](docs/phone-inbox.md) · [深石墨收件箱](https://github.com/JerrySkywalker/AINotify/releases/download/v0.2.0/phone-pending-graphite.png) · [中文 AMOLED 设置](https://github.com/JerrySkywalker/AINotify/releases/download/v0.2.0/phone-settings-amoled-zh.png)
+- 按客户端和来源启用采集。
+- 分别配置写入、读取和管理凭据。
+- 入网邀请按需生成。完整回复按配置策略投递。
 
-## v0.1 原型
+## 项目与仓库拓扑
 
-[原型 ZIP](https://github.com/JerrySkywalker/AINotify/releases/download/v0.1.0/AINotify-v0.1.0-local.zip) · [发布说明和附件](https://github.com/JerrySkywalker/AINotify/releases/tag/v0.1.0) · [本地验收结果](docs/acceptance-v0.1.0.md)
+各组件有独立的源码树和构建流程。AINotify 聚合仓提供公开项目入口和发行分发。
 
-原型包包含 Windows 托盘程序、Windows 和 Linux 采集端与 relay、Android 和 Wear OS 调试 APK，以及 SHA-256 校验值。手机和手表均用 API 35 模拟器验收，手表走 relay 直连。模拟器使用前台服务收取事件。
+## 平台覆盖
 
-把四个仓库检出为同级目录。项目清单见 [components/manifest.json](components/manifest.json)。安装步骤、双模拟器参数和本地 CI 命令见 [英文 README](README.md)。四个仓库均禁用 GitHub Actions，CI 继续在本机运行。后续计划见 [路线图](docs/ROADMAP.md)。
+- Windows 提供桌面工作台。Windows 和 Linux 都可运行无界面 Collector。
+- Relay 使用 SQLite 保存事件。
+- Android 项目分别生成手机应用和 Wear OS 应用。
 
-当前开发状态、验收证据和接续步骤见 [Goal Train](docs/GOAL-TRAIN-v0.4.0.md)。
+## 安装与下载
+
+启动 Relay，用写入令牌连接采集器，再在手机上扫描读取邀请。Wear OS 可直连 Relay，也可由配对手机转发。
+
+生产环境把 Relay 部署在 Linux 云服务器或 VPS 上，桌面、手机和手表连接其 HTTPS 地址。
+
+v0.4.1 源码已在 `main` 提供，正式签名下载仍在准备。发布页目前提供早期预览版。
+
+[下载安装包并核对 SHA-256](https://github.com/JerrySkywalker/AINotify/releases)
+
+## 文档
+
+- [Linux Relay 部署](docs/deployment-v0.4.0.md)
+- [手机收件箱](docs/phone-inbox.md)
+- [组件清单](components/manifest.json)
+- [Relay 协议](https://github.com/JerrySkywalker/ai-notify-relay/blob/main/docs/protocol.md)
+
+## 参与贡献
+
+请在负责对应功能的仓库报告问题。同步维护英文与简体中文文档。
+
+## 许可证
+
+AI Notify 采用 [MIT 许可证](LICENSE)。

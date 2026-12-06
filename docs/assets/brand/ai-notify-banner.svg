@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="304" viewBox="0 0 1152 304">
+<rect width="1152" height="304" rx="24" fill="#15231e"/>
+<path d="M0 257H1152M0 278H1152" stroke="#243e33"/>
+<text x="63" y="75" fill="#ebf7f0" font-size="36" font-weight="700" font-family="system-ui, sans-serif">AI Notify</text>
+<text x="63" y="112" fill="#a8c6b9" font-size="17" font-family="system-ui, sans-serif">From agent runtime events to your devices</text>
+<path d="M297 200h25m242 0h25m242 0h25" fill="none" stroke="#8be0bd" stroke-width="2"/>
+<rect x="63" y="149" width="235" height="106" rx="15" fill="#1d342a" stroke="#315949"/><text x="81" y="193" fill="#ebf7f0" font-size="24" font-weight="650" font-family="system-ui, sans-serif">Collector</text><text x="81" y="223" fill="#a8c6b9" font-size="13" font-family="system-ui, sans-serif">Native events and session trace</text>
+<rect x="330" y="149" width="235" height="106" rx="15" fill="#1d342a" stroke="#315949"/><text x="348" y="193" fill="#ebf7f0" font-size="24" font-weight="650" font-family="system-ui, sans-serif">Relay</text><text x="348" y="223" fill="#a8c6b9" font-size="13" font-family="system-ui, sans-serif">Confirmed events and receipts</text>
+<rect x="597" y="149" width="235" height="106" rx="15" fill="#1d342a" stroke="#315949"/><text x="615" y="193" fill="#ebf7f0" font-size="24" font-weight="650" font-family="system-ui, sans-serif">Android</text><text x="615" y="223" fill="#a8c6b9" font-size="13" font-family="system-ui, sans-serif">Inbox and full replies</text>
+<rect x="864" y="149" width="235" height="106" rx="15" fill="#1d342a" stroke="#315949"/><text x="882" y="193" fill="#ebf7f0" font-size="24" font-weight="650" font-family="system-ui, sans-serif">Wear OS</text><text x="882" y="223" fill="#a8c6b9" font-size="13" font-family="system-ui, sans-serif">Direct or phone forwarding</text>
+</svg>

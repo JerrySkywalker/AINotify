@@ -8,7 +8,7 @@
       "checkout": "../ai-notify-agent",
       "role": "collector and Windows desktop",
       "expected_tag": "v0.4.1",
-      "commit": "a37c7a896b292d75cb0c059eecf6d6a7ec49d91f"
+      "commit": "f498194eeb5cc474183e63eb5dda69ea2e516cb8"
     },
     {
       "repository": "ai-notify-relay",
@@ -16,7 +16,7 @@
       "checkout": "../ai-notify-relay",
       "role": "relay and API contract",
       "expected_tag": "v0.4.1",
-      "commit": "231cfabc8b8deda9ed0284c78f011e21ea2efd7d"
+      "commit": "2a5edfed6c02d9c3c9180a5ac2793789d0282183"
     },
     {
       "repository": "ai-notify-android",
@@ -24,7 +24,7 @@
       "checkout": "../ai-notify-android",
       "role": "Android and Wear OS apps",
       "expected_tag": "v0.4.1",
-      "commit": "2e3835223d5a04db9f20ecc8c5b2e1efed08d849"
+      "commit": "eca0d7938ccebb265356e86a78f825f0f5ac5db1"
     }
   ],
   "release_version": "0.4.1"

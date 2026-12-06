@@ -1,49 +1,86 @@
-# AINotify
+<p align="center">
+  <img src="docs/assets/brand/ai-notify-wordmark.svg" width="460" alt="AI Notify" />
+</p>
 
-[简体中文](README.zh-CN.md)
+<p align="center"><strong>A shared inbox for AI coding activity on Windows, Android and Wear OS.</strong></p>
 
-Send the final reply from coding agents on your computers and servers to one Android and Wear OS inbox. The relay runs on your own server.
+<p align="center">English | <a href="README.zh-CN.md">简体中文</a></p>
+<p align="center">
+  <a href="https://github.com/JerrySkywalker/AINotify/releases"><img src="https://img.shields.io/github/v/release/JerrySkywalker/AINotify" alt="Release" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-4b5f86.svg" alt="MIT" /></a>
+  <a href="https://github.com/JerrySkywalker/AINotify/blob/main/components/manifest.json"><img src="https://img.shields.io/badge/components-4-2f8f83.svg" alt="Four repositories" /></a>
+</p>
+<p align="center"><a href="#installation-and-downloads">Installation</a> · <a href="#from-capture-to-delivery">Architecture</a> · <a href="#product-family">Components</a> · <a href="#documentation">Documentation</a> · <a href="#contributing">Contributing</a> · <a href="#privacy-and-permissions">Security</a></p>
+
+![Collector and Windows workbench · HTTPS Relay · Android inbox · Wear OS client](docs/assets/brand/ai-notify-banner.svg)
+
+> The workstation keeps the trace. Your phone and watch can receive the notification.
+
+## Why AI Notify?
+
+Stay with the work you’re doing. AI Notify records supported agent events and sends confirmed notifications to the devices you choose.
+
+## From capture to delivery
+
+```mermaid
+flowchart LR
+  A["Agent runtime"] --> B["Collector and Windows workbench"]
+  B --> C["HTTPS Relay"]
+  C --> D["Android inbox"]
+  C -.-> E["Wear OS client"]
+  D --> E
+```
+
+## Product family
 
 | Repository | Responsibility |
 | --- | --- |
-| **AINotify** | Start here for the roadmap, component map and local end-to-end checks |
-| [ai-notify-agent](https://github.com/JerrySkywalker/ai-notify-agent) | Rust collector for Windows and Linux. The Windows desktop app adds a tray and settings window |
-| [ai-notify-relay](https://github.com/JerrySkywalker/ai-notify-relay) | Rust HTTP service that authenticates devices and stores events in SQLite |
-| [ai-notify-android](https://github.com/JerrySkywalker/ai-notify-android) | Android inbox and Wear OS preview app in one Gradle build |
+| [AINotify](https://github.com/JerrySkywalker/AINotify) | Integration documentation and releases |
+| [ai-notify-agent](https://github.com/JerrySkywalker/ai-notify-agent) | Collector and Windows workbench |
+| [ai-notify-android](https://github.com/JerrySkywalker/ai-notify-android) | Android inbox and Wear OS client |
+| [ai-notify-relay](https://github.com/JerrySkywalker/ai-notify-relay) | Self-hosted Relay and event protocol |
 
-Clone the four repositories as siblings. See the [component manifest](components/manifest.json) and the [development handoff and acceptance checklist](docs/GOAL-TRAIN-v0.4.0.md).
+## How the layers relate
 
-## v0.2.0 preview
+The Collector normalizes lifecycle events and records them locally. Relay delivers confirmed events. Android can forward events to its paired Wear OS client.
 
-[GitHub prerelease](https://github.com/JerrySkywalker/AINotify/releases/tag/v0.2.0) · [Android APK](https://github.com/JerrySkywalker/AINotify/releases/download/v0.2.0/mobile-debug.apk) · [Wear OS APK](https://github.com/JerrySkywalker/AINotify/releases/download/v0.2.0/wear-debug.apk) · [Local acceptance](docs/acceptance-v0.2.0.md)
+## Privacy and permissions
 
-The Material 3 phone inbox adds filters for devices, device groups and AI frontends. Each swipe direction can pin, archive or move a reply to Trash, with undo and restore available. Choose English, Simplified Chinese or the system language, plus light, dark graphite, AMOLED black or the system theme. An optional inbox token enables Relay sync for reply actions, including recovery after going offline.
+- Enable capture by client and source.
+- Keep writer, reader and management credentials separate.
+- Generate enrollment invitations on demand. Full replies follow the configured delivery policy.
 
-[Phone inbox and setup](docs/phone-inbox.md) · [Dark graphite inbox](https://github.com/JerrySkywalker/AINotify/releases/download/v0.2.0/phone-pending-graphite.png) · [AMOLED settings](https://github.com/JerrySkywalker/AINotify/releases/download/v0.2.0/phone-settings-amoled-zh.png)
+## Project and repository topology
 
-## v0.1 prototype
+Each component has its own source tree and build. The AINotify repository is the public project entry and distribution point.
 
-[Download the prototype ZIP](https://github.com/JerrySkywalker/AINotify/releases/download/v0.1.0/AINotify-v0.1.0-local.zip) · [Release and assets](https://github.com/JerrySkywalker/AINotify/releases/tag/v0.1.0) · [Local acceptance results](docs/acceptance-v0.1.0.md)
+## Platform coverage
 
-The archive contains the Windows tray app, Windows and Linux collectors and relays, Android and Wear OS debug APKs, and SHA-256 checksums. Local tests exercised installed Hook handlers with sample events, relay restart and retry, the Windows tray, and Android and Wear OS API 35 emulators. The watch connected directly to the relay in this run.
+- Windows has a desktop workbench. Windows and Linux can also run the headless Collector.
+- The Relay stores events in SQLite.
+- The Android project produces separate phone and Wear OS applications.
 
-## Try the prototype
+## Installation and downloads
 
-1. Start the relay and configure one reader token and a distinct writer token per collector. See the [relay guide](https://github.com/JerrySkywalker/ai-notify-relay#readme) and [protocol](https://github.com/JerrySkywalker/ai-notify-relay/blob/main/docs/protocol.md).
-2. On Windows, keep `ai-notify-desktop.exe` next to `ai-notify-agent.exe`. Open Settings from the tray, enter the relay URL and writer token, choose whether to include the final reply, and install the Hooks you want. On Linux, use the [headless collector](https://github.com/JerrySkywalker/ai-notify-agent#linux-or-headless-windows).
-3. In the Android app, enter the relay URL and a reader token, or configure an optional inbox token in the Relay to sync reply actions across phones. Start receiving in the app. On Wear OS, use the paired phone mode or enter the reader credentials for direct relay access.
-4. Generate a test message from the desktop tray or by running `ai-notify-agent test`, then open the message on the phone.
+Start a Relay, connect the collector with a writer token, then scan a reader invitation from the phone. Choose direct Relay access or forwarding from a paired phone on Wear OS.
 
-## Local CI
+Production deployments run the Relay on a Linux cloud server or VPS. The desktop, phone and watch connect to its HTTPS endpoint.
 
-CI runs locally. GitHub Actions is disabled for all four repositories.
+The v0.4.1 source is available on `main`. Signed v0.4.1 downloads are pending. The release page currently contains earlier previews.
 
-Use PowerShell 7.4+, Rust, JDK 17, Android SDK Platform 36 and Build Tools 36.0.0. Boot a phone AVD and a Wear OS AVD and find their serials with `adb devices -l`. The command resets the `.dev` application data on the two specified AVDs and uses a local relay with synthetic events.
+[Download release assets and SHA-256 checksums](https://github.com/JerrySkywalker/AINotify/releases)
 
-```powershell
-./scripts/local-ci.ps1 -SdkRoot $env:ANDROID_HOME -JavaHome $env:JAVA_HOME -PhoneSerial emulator-5554 -WearSerial emulator-5556
-```
+## Documentation
 
-Use `-WearMode paired` after pairing the AVDs in Android Studio. Use `-Linux` to build and test both Rust components in a local Linux container. `-Offline` uses the Gradle dependency cache. Reports and screenshots go to `build/ci/`. The desktop check runs in the interactive Windows session.
+- [Linux Relay deployment](docs/deployment-v0.4.0.md)
+- [Phone inbox](docs/phone-inbox.md)
+- [Component manifest](components/manifest.json)
+- [Relay protocol](https://github.com/JerrySkywalker/ai-notify-relay/blob/main/docs/protocol.md)
 
-The Android prototype uses an explicitly enabled foreground receiver. See the [roadmap](docs/ROADMAP.md) for background push and device testing.
+## Contributing
+
+Open issues in the component responsible for the behavior. Keep English and Simplified Chinese documentation aligned.
+
+## License
+
+AI Notify is available under the [MIT License](LICENSE).
