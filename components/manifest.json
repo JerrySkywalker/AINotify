@@ -6,7 +6,7 @@
       "repository": "ai-notify-agent",
       "url": "https://github.com/JerrySkywalker/ai-notify-agent",
       "checkout": "../ai-notify-agent",
-      "role": "collector and Windows desktop",
+      "role": "cross-platform collector and desktop workbench",
       "expected_tag": "v0.4.1",
       "commit": "f498194eeb5cc474183e63eb5dda69ea2e516cb8"
     },

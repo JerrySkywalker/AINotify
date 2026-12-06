@@ -12,11 +12,13 @@ The desktop workbench provides activity, session traces, capture and delivery, H
 | Android and Wear OS | The development candidate passed 25 direct, 27 system-pairing and 13 same-Wi-Fi emulator checks. Pairing was exercised across phone restart and reconnect, including backlog recovery. |
 | Linux | The Collector and Relay were built on Linux x86-64. A local smoke test exercised the installed shell Hook, offline recovery, and UTF-8 notification payloads. |
 
+The Tauri desktop workbench targets Windows, macOS and Linux. Native desktop installation acceptance for v0.4.1 currently covers Windows. Native macOS and Linux desktop acceptance is pending.
+
 Windows, Android and Wear OS distributions undergo separate signing and exact-artifact verification for release. The emulator report covers development builds and isolated services. Hook authorization and production credentials are left to the operator's deployment.
 
 ## Component documentation
 
-- [Windows workbench and Collector](https://github.com/JerrySkywalker/ai-notify-agent)
+- [Desktop workbench and Collector](https://github.com/JerrySkywalker/ai-notify-agent)
 - [Android and Wear OS clients](https://github.com/JerrySkywalker/ai-notify-android)
 - [Relay protocol](https://github.com/JerrySkywalker/ai-notify-relay/blob/main/docs/protocol.md)
 - [GitHub Releases](https://github.com/JerrySkywalker/AINotify/releases)
