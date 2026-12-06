@@ -50,6 +50,8 @@ The Collector normalizes lifecycle events and records them locally. Relay delive
 - Keep writer, reader and management credentials separate.
 - Generate enrollment invitations on demand. Full replies follow the configured delivery policy.
 
+[Privacy policy](docs/privacy.md)
+
 ## Project and repository topology
 
 Each component has its own source tree and build. The AINotify repository is the public project entry and distribution point.
